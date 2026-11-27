@@ -586,22 +586,17 @@ fn test_performance_stress_with_extreme_values() {
     ]);
 
     // All results should be valid (not errors) even with extreme inputs
-    for cell in ["A1", "A2", "A3", "B1", "B2", "B3", "D1", "D2", "D3", "D4"] {
+    // (HOUR/MINUTE/SECOND of 1e15 are #NUM!: beyond the last valid date, as in Excel)
+    for cell in ["B1", "B2", "B3"] {
+        assert_eq!(model._get_text(cell), *"#NUM!");
+    }
+    for cell in ["A1", "A2", "A3", "D1", "D2", "D3", "D4"] {
         let result = model._get_text(cell);
         assert!(
             result != *"#ERROR!" && result != *"#NUM!" && result != *"#VALUE!",
             "Cell {cell} should not error with extreme values: {result}",
         );
     }
-
-    // Results should be mathematically valid
-    let hour_b1 = model._get_text("B1").parse::<i32>().unwrap();
-    let minute_b2 = model._get_text("B2").parse::<i32>().unwrap();
-    let second_b3 = model._get_text("B3").parse::<i32>().unwrap();
-
-    assert!((0..=23).contains(&hour_b1));
-    assert!((0..=59).contains(&minute_b2));
-    assert!((0..=59).contains(&second_b3));
 
     // TIME function results should be valid time fractions
     let time_d1 = model._get_text("D1").parse::<f64>().unwrap();

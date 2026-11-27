@@ -302,12 +302,6 @@ fn search(search_for: &str, text: &str, start: usize) -> Option<i32> {
     None
 }
 
-/// Numbers join the concatenation as Excel formats them (`number_to_text`),
-/// not with Rust's `{}` formatting (CONCAT, TEXTJOIN #1665).
-fn concat_number(result: String, value: f64) -> String {
-    result + &number_to_text(value)
-}
-
 impl<'a> Model<'a> {
     pub(crate) fn fn_concat(&mut self, args: &[Node], cell: CellReferenceIndex) -> CalcResult {
         let mut result = "".to_string();

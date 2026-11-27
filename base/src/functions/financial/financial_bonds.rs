@@ -118,6 +118,7 @@ fn find_pcd_ncd(
     let mat = to_date(maturity, system)?;
     let return_last = is_last_day_of_month(mat, system);
 
+    let mut periods = 0;
     let mut front = mat;
     let mut trailing = mat;
     while front.serial > settlement {
